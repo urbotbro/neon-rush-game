@@ -12,7 +12,6 @@ Object.assign(words,{
  custom:['Or enter an amount','অথবা নিজে লিখুন'],apply:['Set amount','ঠিক করুন'],cancel:['Cancel','বাতিল'],
  invalidAmount:['Enter a positive whole number.','শূন্যের চেয়ে বড় পূর্ণসংখ্যা লিখুন।'],
  insufficient:['Choose an amount within your balance.','ব্যালেন্সের মধ্যে একটি অঙ্ক বেছে নিন।'],
- costHint:['A loss deducts the full spin amount. A win returns it and adds the net prize. There are no free refills.','হারলে স্পিনের পুরো টাকা কাটবে। জিতলে স্পিনের টাকা ফেরত পাবেন, সঙ্গে লাভ। ব্যালেন্স শেষ হলে ফ্রি টাকা যোগ হবে না।'],
  guide:['Each virtual promo round has 10 preset outcomes in a shuffled order. The 8 wins include 3 jackpots. There is one loss in spins 1–5 and one in spins 6–10.','এই ভার্চুয়াল প্রোমোতে প্রতি ১০ স্পিনের ফল আগে থেকেই সাজানো থাকে। ৮টি জয়ের মধ্যে ৩টি জ্যাকপট। প্রথম ৫ স্পিনে ১টি হার, পরের ৫ স্পিনেও ১টি হার।'],
  recoveryRule:['After a loss, the next spin returns 2× or 3× its cost, including that cost. A 50 spin returns 100 or 150 for a net gain of 50 or 100.','হারের পরের স্পিনে ওই স্পিনের খরচসহ ২ বা ৩ গুণ ফেরত পাবেন। ৳৫০ স্পিনে মোট ফেরত ৳১০০ বা ৳১৫০। লাভ ৳৫০ বা ৳১০০।'],
  holdRule:['Where available, tap one symbol on the gold line to hold or release it. Multiplier coins cannot be held. Holding a symbol never changes the number of wins or jackpots.','সুযোগ থাকলে সোনালি রেখার একটি চিহ্ন চেপে ধরে রাখতে বা ছাড়তে পারেন। গুণক কয়েন ধরে রাখা যায় না। চিহ্ন ধরে রাখলে জয় বা জ্যাকপটের সংখ্যা বদলায় না।'],
@@ -171,7 +170,7 @@ function showAmounts(){
    <label for="amountInput">${t('custom')}</label>
    <div class="amountField"><span aria-hidden="true">৳</span><input id="amountInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="amountError amountHint" required></div>
    <p id="amountError" role="alert" hidden></p>
-   <p class="small" id="amountHint">${t('costHint')}</p>
+   <p class="small" id="amountHint" hidden></p>
    <div class="actions"><button id="cancelAmount" class="action" type="button">${t('cancel')}</button>
    <button class="primary" type="submit" id="applyAmount">${t('apply')}</button></div>
   </form>`);
@@ -183,7 +182,8 @@ function showAmounts(){
    err.textContent=problem?t(problem):'';
    err.hidden=!problem;
    const full=!problem&&loaded&&BigInt(value)===BigInt(balance);
-   $('amountHint').textContent=t(full?'fullCost':'costHint');
+   $('amountHint').textContent=full?t('fullCost'):'';
+   $('amountHint').hidden=!full;
    $('amountHint').dataset.full=String(full);
    field.setAttribute('aria-invalid',String(!!problem));
    $('applyAmount').disabled=!!problem;

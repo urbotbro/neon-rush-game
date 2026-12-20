@@ -45,7 +45,7 @@ const balanceText=()=>loaded?taka(balance):session?'৳…':'৳ –';
 const wonJackpot=p=>!!p&&p.jackpot>0;
 const gross=p=>BigInt(p.amount)+BigInt(p.change);
 function outcomeFor(p){
- if(!p?.promo_turn)return t('challenge');
+ if(!p?.promo_turn)return 'Spin & Win';
  if(p.reward==='loss')return t('lossLabel')+' · '+signed(p.change);
  if(p.factor)return fmt(p.factor)+'× · '+t('netWin')+' '+signed(p.change);
  if(wonJackpot(p))return t('netWin')+' · +'+compact(p.change);

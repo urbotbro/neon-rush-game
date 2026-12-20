@@ -328,14 +328,12 @@ function lineup(faces,held=-1){
 function showRules(){
  if(rolling)return;
  const scores=[['111','seven'],['555','diamond'],['333','triple'],['303','pair'],['462',2],['473',3],['402','miss']];
- message('help',`<p class="small">${t('recoveryRule')}</p>
- <div class="row prizeHeader"><span>${t('perSpin')} ${taka(amount)}</span> <span>${t('net')}</span></div>
- ${scores.map(([faces,k])=>{
+ message('help',scores.map(([faces,k])=>{
    const multiplier=typeof k==='number';
    const gain=multiplier?(k-1)*amount:k==='miss'?-amount:rules.awards[k];
    const label=multiplier?fmt(k)+'×':t(k==='triple'?'others':k);
    return `<div class="prizeRow">${lineup(faces)}<span>${label}</span><b class="${gain<0?'loss':'gain'}">${signed(gain)}</b></div>`
- }).join('')}`)
+ }).join(''))
 }
 function showOverview(){
  if(rolling)return;

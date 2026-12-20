@@ -597,7 +597,8 @@ a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 #readRules{display:flex;align-items:center;justify-content:center;gap:.45em}
 #readRules .icon{width:1.15em;height:1.15em}
 .siteExit{text-decoration:underline;text-underline-offset:4px}
-#randomNumber{margin:0 0 0 auto;padding:3px 0;font-size:.91rem}
+.game .prize{margin-bottom:0}
+.gameNotice{margin:0 auto clamp(8px,1.8cqw,14px);color:#f0e5ff;font-size:clamp(.82rem,3.5cqw,1rem);font-weight:700;line-height:1.4;text-wrap:balance;text-shadow:0 1px 4px #0c051d}
 #amountHint[data-full=true]{color:var(--gold)}
 @media(max-width:700px){
  #siteLogin{font-size:.87rem;padding:0 10px}

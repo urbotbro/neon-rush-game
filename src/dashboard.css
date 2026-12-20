@@ -45,8 +45,7 @@
 .dashTile small{display:block;font-size:.82rem;margin-top:2px;font-weight:400}
 .playerDash .dashFoot{justify-content:flex-start;width:100%;min-height:44px;padding:10px 4px;color:#d8c6ff;border-bottom:1px solid #ffffff12}
 .dashFoot .icon{width:19px}
-.dashFine,.playerDash p.small{margin-top:9px}
-.playerDash .dashFine:last-child{text-align:center;color:#ead098}
+.playerDash p.small{margin-top:9px}
 .playerDash input[type=text],.playerDash select,.playerDash textarea{display:block;width:100%;padding:10px 12px;border-radius:11px;min-height:46px;background:#120c26;color:white;border:1px solid #735395;cursor:text;font:inherit;resize:vertical}
 .playerDash select{cursor:pointer;appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#dcbaff 50%),linear-gradient(135deg,#dcbaff 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-repeat:no-repeat}
 .playerDash textarea:focus-visible,.playerDash select:focus-visible,.quickHelp summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}

@@ -24,22 +24,19 @@ const icons={
 const words={
  login:['Log in','লগইন'],registration:['Register','রেজিস্টার'],logout:['Log out','লগআউট'],
  profile:['My profile','আমার প্রোফাইল'],account:['Player profile','প্লেয়ার প্রোফাইল'],join:['Create profile','প্রোফাইল তৈরি করুন'],
- local:['Use a made-up test number and a new password. No SMS is sent. Keep both for later.','কাল্পনিক টেস্ট নম্বর ও আলাদা গেম পাসওয়ার্ড দিন। এসএমএস যাবে না। পরের লগইনের জন্য দুটোই সংরক্ষণ করুন।'],
- randomNumber:['Suggest a test number','নম্বর তৈরি করুন'],
  welcomeTitle:['Start playing','খেলা শুরু করুন'],
  siteSignIn:['Open the game','গেম খুলুন'],
  siteSignOut:['Sign out of this site','এই সাইট থেকে সাইন আউট করুন'],
- guestHint:['Use a test number and game password.','টেস্ট নম্বর ও গেম পাসওয়ার্ড ব্যবহার করুন।'],
- promoText:['Each round has 10 preset results. The 8 wins include 3 jackpots. Virtual credits have no cash value.','প্রতি রাউন্ডে ১০টি ফল আগে থেকেই ঠিক করা থাকে। ৮টি জয়ের মধ্যে ৩টি জ্যাকপট। ভার্চুয়াল টাকা নগদে তোলা যায় না।'],
- localLogin:['Log in with your test number and game password. New here? Select Register.','টেস্ট নম্বর আর গেম পাসওয়ার্ড দিয়ে লগইন করুন। নতুন হলে রেজিস্টার চাপুন।'],
- playerId:['Player ID','প্লেয়ার আইডি'],mobile:['Test number','টেস্ট নম্বর'],pw:['Game password','গেমের পাসওয়ার্ড'],
+ promoText:['Virtual game · Preset results · No cash prizes','ভার্চুয়াল খেলা · ফল পূর্বনির্ধারিত · নগদ পুরস্কার নেই'],
+ newNumber:['Game number (made up)','গেম নম্বর (কাল্পনিক)'],
+ playerId:['Player ID','প্লেয়ার আইডি'],mobile:['Number','নম্বর'],pw:['Game password','গেমের পাসওয়ার্ড'],
  pwHint:['At least 8 characters','অন্তত ৮টি অক্ষর'],show:['Show password','পাসওয়ার্ড দেখুন'],hide:['Hide password','পাসওয়ার্ড লুকান'],
- invalidNumber:['Use a test number in the format 17XXXXXXXX.','মোবাইল নম্বরের ফরম্যাটে একটি টেস্ট নম্বর লিখুন। যেমন 17XXXXXXXX।'],
+ invalidNumber:['Enter a number in the format 17XXXXXXXX.','এই ফরম্যাটে নম্বর দিন। যেমন 17XXXXXXXX।'],
  invalidPassword:['Choose a password of at least 8 characters.','অন্তত ৮ অক্ষরের পাসওয়ার্ড দিন।'],
  unavailable:['Account service unavailable.','আপাতত অ্যাকাউন্ট সার্ভিস চালু নেই।'],
  duplicate:['That number is already in use here. Try logging in or choose another number.','এই নম্বরে একটি প্রোফাইল আছে। লগইন করুন বা অন্য নম্বর দিন।'],
  damaged:['The saved profile could not be opened. Try another profile.','সেভ করা প্রোফাইল খোলা যায়নি। অন্য প্রোফাইল দিয়ে চেষ্টা করুন।'],
- incorrect:['Check your test number and password.','টেস্ট নম্বর বা পাসওয়ার্ড মেলেনি।'],
+ incorrect:['Check your number and game password.','নম্বর বা গেমের পাসওয়ার্ড মেলেনি।'],
  failed:['Could not finish. Try again.','কাজটি শেষ হয়নি। আবার চেষ্টা করুন।'],
  private:['Please reopen the game.','গেমটি আবার খুলুন।'],
  network:['Check your connection and reopen the game.','ইন্টারনেট সংযোগ দেখে গেমটি আবার খুলুন।'],
@@ -74,7 +71,7 @@ const words={
  close:['Close','বন্ধ করুন'],done:['Got it','বুঝেছি'],settings:['Settings','সেটিংস'],mute:['Mute sound','সাউন্ড বন্ধ করুন'],
  sound:['Turn on sound','সাউন্ড চালু করুন'],soundLabel:['Sound','সাউন্ড'],language:['Language','ভাষা'],
  expand:['Full screen','পূর্ণ স্ক্রিন'],collapse:['Exit full screen','পূর্ণ স্ক্রিন থেকে বের হন'],
- privacy:['Profiles are saved on this server. Use the same test number and password on other devices. Sign out on shared devices.','প্রোফাইল এই সার্ভারে সেভ হয়। অন্য ডিভাইসে একই টেস্ট নম্বর ও পাসওয়ার্ড ব্যবহার করুন। শেয়ার করা ডিভাইসে খেলার পর লগআউট করুন।'],
+ privacy:['Profiles are saved on this server. Use the same game number and password on other devices. Sign out on shared devices.','প্রোফাইল এই সার্ভারে সেভ হয়। অন্য ডিভাইসে একই গেম নম্বর ও পাসওয়ার্ড ব্যবহার করুন। শেয়ার করা ডিভাইসে খেলার পর লগআউট করুন।'],
 
 };
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
@@ -168,7 +165,6 @@ const api=Profiles.api;
 function welcomePanel(){
  openPanel('welcomeTitle',`<div class="welcomePanel">
   <p class="promoText">${t('promoText')}</p>
-  <p class="small">${t('guestHint')}</p>
   <a id="startSignIn" class="primary" target="_top" rel="noopener">${t('siteSignIn')}</a>
   <button id="readRules" class="authLink">${icon('info')} ${t('help')}</button>
  </div>`);
@@ -362,15 +358,13 @@ function authPanel(create,previous='',reset=false){
    <button type="button" id="logmode" aria-pressed="${!create&&!reset}">${t('login')}</button>
    <button type="button" id="regmode" aria-pressed="${create}">${t('registration')}</button>
   </div>
-  ${reset?'':'<p class="promoText">'+t('promoText')+'</p>'}
-  <p class="small">${t(reset?'resetHelp':create?'local':'localLogin')}</p>
+  ${reset?'<p class="small">'+t('resetHelp')+'</p>':''}
   <form id="playProfile" novalidate autocomplete="off">
-   <label for="playId">${t('mobile')}<span class="sr"> +880</span></label>
+   <label for="playId">${t(create?'newNumber':'mobile')}<span class="sr"> +880</span></label>
    <div class="phoneField" dir="ltr">
     <span aria-hidden="true">+880</span>
     <input id="playId" type="tel" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="17XXXXXXXX" aria-describedby="authError" required>
    </div>
-   ${create?'<button type="button" id="randomNumber" class="authLink">'+t('randomNumber')+'</button>':''}
    ${reset?`<label for="resetCode">${t('code')}</label><input type="text" autocomplete="off" id="resetCode" spellcheck="false" autocapitalize="characters" maxlength="40" required>`:''}
    <label for="pass">${t(reset?'newPass':'pw')}</label>
    <div class="secretInput"><input type="password" id="pass" maxlength="128" autocomplete="${(reset||create)?'new-password':'off'}" placeholder="${t('pwHint')}" required>
@@ -381,11 +375,6 @@ function authPanel(create,previous='',reset=false){
   ${!reset&&!create?'<button class="authLink" id="forgot">'+t('forgot')+'</button>':''}`);
  const mobile=$('playId'),password=$('pass'),error=$('authError'),submit=$('submitAuth');
  mobile.value=previous;
- if(create)$('randomNumber').onclick=()=>{
-   const sample=crypto.getRandomValues(new Uint32Array(1))[0];
-   mobile.value='17'+String(sample%100000000).padStart(8,'0');
-   error.textContent='';password.focus()
- };
  mobile.oninput=()=>{
    const formatted=Profiles.canonical(mobile.value);
    if(formatted&&mobile.value!==formatted.slice(4))mobile.value=formatted.slice(4);

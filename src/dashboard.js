@@ -12,13 +12,13 @@ Object.assign(icons,{
 Object.assign(words,{
  dashboard:['Dashboard','ড্যাশবোর্ড'],points:['Points','পয়েন্ট'],rank:['Rank','র‍্যাঙ্ক'],wins:['Wins','জয়'],losses:['Losses','হার'],
  rewards:['Daily reward','দৈনিক পুরস্কার'],claim:['Claim','সংগ্রহ করুন'],claimed:['Claimed today','আজ নিয়েছেন'],rewardInfo:['Once per day, resets at midnight in Dhaka.','প্রতিদিন একবার। ঢাকায় রাত ১২টায় নতুন দিন শুরু।'],
- pointRule:['Points count toward your rank. Each spin earns one. Points cannot be spent or cashed out.','প্রতি স্পিনে ১ পয়েন্ট। পয়েন্টে র‍্যাঙ্ক নির্ধারিত হয়। এগুলো দিয়ে স্পিন করা বা নগদ টাকা নেওয়া যায় না।'],
+ loadError:['Could not load the data.','তথ্য লোড হয়নি।'],saveError:['Could not save changes.','পরিবর্তন সেভ হয়নি।'],
  board:['Leaderboard','লিডারবোর্ড'],referrals:['Referrals','রেফারেল'],support:['Support','সাপোর্ট'],balanceLog:['Balance history','ব্যালেন্সের ইতিহাস'],
  you:['You','আপনি'],placeTitle:['Top 10 by points','পয়েন্টে সেরা ১০'],unranked:['No scores yet. Claim a daily reward or spin to earn your first point.','এখনও কেউ পয়েন্ট পাননি। দৈনিক পুরস্কার নিন বা স্পিন করুন।'],
  yourPoints:['Your points','আপনার পয়েন্ট'],spinsXp:['From spins','স্পিন থেকে'],dailyXp:['Daily rewards','দৈনিক পুরস্কার'],inviteXp:['From referrals','রেফারেল থেকে'],
  editProfile:['Edit profile','প্রোফাইল বদলান'],name:['Nickname','ডাকনাম'],avatar:['Profile symbol','প্রোফাইলের চিহ্ন'],save:['Save','সেভ করুন'],privateName:['Only you see this name. The board shows masked IDs.','শুধু আপনিই এই নাম দেখবেন। লিডারবোর্ডে আইডির শেষ চারটি সংখ্যা দেখা যায়।'],
  registered:['Joined','যোগ দিয়েছেন'],badName:['Use up to 24 letters, digits, spaces or . _ -','সর্বোচ্চ ২৪ অক্ষর লিখুন। বর্ণ, সংখ্যা, স্পেস ও . _ - ব্যবহার করুন।'],
- savedCard:['Profile saved.','প্রোফাইল সেভ হয়েছে।'],retry:['Try again','আবার চেষ্টা করুন'],
+ savedCard:['Profile saved.','প্রোফাইল সেভ হয়েছে।'],retry:['Reload','আবার লোড করুন'],
  shareCode:['Your invite code','আপনার রেফারেল কোড'],copyLink:['Copy link','লিংক কপি'],manualCopy:['Copy this text','এই লেখাটি কপি করুন'],
  accepted:['Successful referrals','সফল রেফারেল'],friendCode:['Another player’s code','অন্য প্লেয়ারের কোড'],useInvite:['Use code','কোড ব্যবহার করুন'],
  inviteNote:['Sign in and use one invite code per profile. Two profiles cannot refer each other. Rewards are points only.','সাইন ইন করে প্রতি প্রোফাইলে একবার কোড ব্যবহার করুন। দুজন একে অন্যকে রেফার করতে পারবেন না। পুরস্কার শুধু পয়েন্ট।'],
@@ -42,6 +42,9 @@ const inviteFromLink=()=>{
  return /^NR[A-F0-9]{10}$/.test(code||'')?code:''
 };
 const plusPoints=n=>'+'+fmt(n)+' '+t('points');
+function dashErrorText(code,fallback='loadError'){
+ return t(code!=='failed'&&Object.hasOwn(words,code)?code:fallback)
+}
 const dashMessage=(msg='')=>`<p id="dashError" role="alert" class="error"></p>${msg?`<p class="dashNotice" role="status">${msg}</p>`:''}`;
 function dashPanel(view,html){
  openPanel(view,`<div class="playerDash">${html}</div>`);
@@ -64,7 +67,7 @@ async function dashSave(button,action,params,done){
  try{
    const data=await playerRequest(action,params,session,version);
    if(data)await done(data)
- }catch(e){if(panel.open&&version===dashVersion)$('dashError').textContent=t(e.message)}
+ }catch(e){if(panel.open&&version===dashVersion)$('dashError').textContent=dashErrorText(e.message,'saveError')}
  finally{button.disabled=false}
 }
 async function showDashboard(view='dashboard',msg=''){
@@ -82,7 +85,7 @@ async function showDashboard(view='dashboard',msg=''){
   drawDashboard(data,msg)
  }catch(e){
    if(version!==dashVersion||!panel.open)return;
-   dashPanel(view,`<p role="alert">${t(e.message)}</p><button id="dashRetry" class="secureRow">${t('retry')}</button>`);
+   dashPanel(view,`<p role="alert">${dashErrorText(e.message)}</p><button id="dashRetry" class="secureRow">${t('retry')}</button>`);
    $('dashRetry').onclick=()=>showDashboard(view)
  }
 }
@@ -120,8 +123,7 @@ function drawDashboard(data,msg){
    ${tile('mySupport','support','chat',help)}
   </div>
   <button class="dashFoot" id="myAccount">${icon('person')}${t('account')}</button>
-  <button class="dashFoot" id="mySummary">${icon('summary')}${t('rounds')} · ${fmt(data.rounds)}</button>
-  <p class="small dashFine">${t('pointRule')}</p><p class="small dashFine">${t('note')}</p>`);
+  <button class="dashFoot" id="mySummary">${icon('summary')}${t('rounds')} · ${fmt(data.rounds)}</button>`);
  const current=dashVersion;
  if(data.nextDayMs>0)nextDayTimer=setTimeout(()=>{
    if(panel.open&&current===dashVersion&&session)showDashboard()
@@ -155,8 +157,7 @@ function leaderboard({leaders,me}){
  dashPanel('board',`<div class="boardHead">${icon('cup')}<h3>${t('placeTitle')}</h3></div>
  ${leaders.length?leaders.map(entry).join(''):`<p class="small">${t('unranked')}</p>`}
  ${leaders.some(r=>r.self)?'':entry(me)}
- <h3 class="section">${t('yourPoints')}</h3>${details([row('spinsXp',fmt(me.spins)),row('dailyXp',fmt(me.dailies)),row('inviteXp',fmt(me.referrals))])}
- <p class="small">${t('pointRule')}</p>`)
+ <h3 class="section">${t('yourPoints')}</h3>${details([row('spinsXp',fmt(me.spins)),row('dailyXp',fmt(me.dailies)),row('inviteXp',fmt(me.referrals))])}`)
 }
 
 function referrals(data,msg=''){
@@ -220,7 +221,7 @@ async function helpCenter(msg=''){
   }catch(e){
    if(panel.open&&dashVersion===version){
     if(!before)$('helpLog').textContent='';
-    $('dashError').textContent=t(e.message);older.hidden=false;older.textContent=t('retry');older.onclick=()=>questions(before)
+    $('dashError').textContent=dashErrorText(e.message);older.hidden=false;older.textContent=t('retry');older.onclick=()=>questions(before)
    }
   }finally{older.disabled=false}
  }

@@ -28,7 +28,7 @@ const words={
  siteSignIn:['Open the game','গেম খুলুন'],
  siteSignOut:['Sign out of this site','এই সাইট থেকে সাইন আউট করুন'],
  promoText:['Virtual game · Preset results · No cash prizes','ভার্চুয়াল খেলা · ফল পূর্বনির্ধারিত · নগদ পুরস্কার নেই'],
- newNumber:['Game number (made up)','গেম নম্বর (কাল্পনিক)'],
+ mobileNumber:['Mobile number','মোবাইল নম্বর'],
  playerId:['Player ID','প্লেয়ার আইডি'],mobile:['Number','নম্বর'],pw:['Game password','গেমের পাসওয়ার্ড'],
  pwHint:['At least 8 characters','অন্তত ৮টি অক্ষর'],show:['Show password','পাসওয়ার্ড দেখুন'],hide:['Hide password','পাসওয়ার্ড লুকান'],
  invalidNumber:['Enter a number in the format 17XXXXXXXX.','এই ফরম্যাটে নম্বর দিন। যেমন 17XXXXXXXX।'],
@@ -360,7 +360,7 @@ function authPanel(create,previous='',reset=false){
   </div>
   ${reset?'<p class="small">'+t('resetHelp')+'</p>':''}
   <form id="playProfile" novalidate autocomplete="off">
-   <label for="playId">${t(create?'newNumber':'mobile')}<span class="sr"> +880</span></label>
+   <label for="playId">${t(reset?'mobile':'mobileNumber')}<span class="sr"> +880</span></label>
    <div class="phoneField" dir="ltr">
     <span aria-hidden="true">+880</span>
     <input id="playId" type="tel" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="17XXXXXXXX" aria-describedby="authError" required>

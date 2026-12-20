@@ -1,0 +1,1 @@
+ALTER TABLE `nr_spins` ADD `amount` integer DEFAULT 0 NOT NULL;

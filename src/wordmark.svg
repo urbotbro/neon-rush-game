@@ -1,0 +1,34 @@
+<svg viewBox="0 0 620 160" class="logo" aria-label="Neon Rush" role="img" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".06" stop-color="#d7fcff"/><stop offset=".23" stop-color="#5fe7ff"/><stop offset=".46" stop-color="#1d97ff"/><stop offset=".49" stop-color="#abf5ff"/><stop offset=".505" stop-color="#371492"/><stop offset=".61" stop-color="#7354f1"/><stop offset=".85" stop-color="#cfbaff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="trim" x2="0" y2="1"><stop stop-color="#affdff"/><stop offset=".47" stop-color="#10baff"/><stop offset=".5" stop-color="#eaeeff"/><stop offset="1" stop-color="#a66aff"/></linearGradient>
+  <linearGradient id="rushPink" x2=".22" y2="1"><stop stop-color="#fff6fe"/><stop offset=".3" stop-color="#ffcaee"/><stop offset=".55" stop-color="#ff46bd"/><stop offset="1" stop-color="#ff0784"/></linearGradient>
+  <g id="neonWord" fill-rule="evenodd">
+   <path d="M1 0H26L53 49L53 0H76V91H51L24 40V91H1Z"/>
+   <path d="M84 0H153V19H108V35H149V54H108V72H153V91H84Z"/>
+   <path d="M187 0H211Q238 0 238 26V65Q238 91 211 91H187Q160 91 160 65V26Q160 0 187 0M194 20Q184 20 184 31V60Q184 71 194 71H204Q214 71 214 60V31Q214 20 204 20Z"/>
+   <path d="M246 0H271L298 49L298 0H321V91H296L269 40V91H246Z"/>
+  </g>
+  <path id="rushWord" d="M13 22C-11 29 -8 16 8 7C45-14 96-13 99 5C102 24 64 37 36 44Q52 59 105 117Q54 88 25 60L7 93Q3 99-8 91Q-11 87-5 76L28 15Q34 8 45 16L36 33C56 27 83 13 81 8Q79 0 13 22Z
+  M88 44C90 38 107 39 104 47Q81 88 99 75Q118 60 126 44Q132 36 141 46C133 63 117 97 155 64L158 72C135 99 112 98 113 77Q83 107 75 86Q72 79 88 44Z
+  M148 60C151 45 192 26 195 42C196 47 190 52 184 55C182 49 173 55 164 62Q190 77 173 88C158 99 130 91 138 83L161 81C163 76 146 71 148 60Z
+  M182 88Q176 84 181 74L231 -9C236 -18 252 -13 246 -3L211 54C244 29 253 42 242 61Q224 92 270 64Q217 117 218 77L226 60Q217 61 197 87Q191 96 182 88Z"/>
+ </defs>
+ <g transform="translate(47 30) skewX(-13)">
+  <use href="#neonWord" fill="#22116e" stroke="#231166" stroke-width="11" transform="translate(0 7)"/>
+  <use href="#neonWord" fill="#180056" stroke="url(#trim)" stroke-width="5" transform="translate(0 3)"/>
+  <use href="#neonWord" fill="#160345" stroke="#210656" stroke-width="4"/>
+  <use href="#neonWord" fill="url(#chrome)" stroke="white" stroke-width="1.55"/>
+  <use href="#glint" transform="translate(28 -1) scale(1.75)"/>
+  <use href="#glint" transform="translate(217 2) scale(1.45)"/>
+  <use href="#glint" transform="translate(157 88) scale(1.18)"/>
+ </g>
+ <g transform="translate(329 50) rotate(-7)" stroke-linejoin="round">
+  <use href="#rushWord" stroke="#27043b" stroke-width="10" transform="translate(1 4)"/>
+  <use href="#rushWord" stroke="#f3006e" stroke-width="5" fill="#d60076" transform="translate(0 3)"/>
+  <use href="#rushWord" fill="url(#rushPink)" stroke="#ffb1dc" stroke-width="1"/>
+  <path d="M102 111Q196 93 273 103Q210 105 108 119Z" fill="#ff3aab"/>
+  <use href="#glint" transform="translate(99 7) scale(1.42)"/>
+  <use href="#glint" transform="translate(191 49) scale(.85)"/>
+ </g>
+</svg>

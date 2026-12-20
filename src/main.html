@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; connect-src 'self'">
+<meta name="theme-color" content="#100925">
+<title>Neon Rush</title>
+<meta property="og:title" content="Neon Rush">
+<meta property="og:type" content="website">
+<meta property="og:description" content="১০ স্পিনে ৮টি জয়, তার মধ্যে ৩টি জ্যাকপট। শুধুই ভার্চুয়াল খেলা। নগদ পুরস্কার নেই।">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Play Neon Rush in বাংলা or English. Each virtual round includes 8 wins and 3 jackpots in 10 spins. No real money or cash prizes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='15' fill='%23250a48'/%3E%3Cpath d='M12 12H49L30 49H18L34 22H12Z' fill='%23ff277b' stroke='%23fff683' stroke-width='3'/%3E%3C/svg%3E">
+<style>/*FONTS*/
+/*STYLE*/</style>
+</head>
+<body>
+<!--ART-->
+<canvas id="city" aria-hidden="true"></canvas>
+<header class="topbar">
+ <div class="profileBar">
+  <a id="siteLogin" class="circle" target="_top" rel="noopener" hidden><i data-icon="person"></i><span data-t="login">লগইন</span></a>
+  <button id="account" class="circle" aria-haspopup="dialog"><i data-icon="person"></i><span id="accountText">লগইন</span></button>
+  <button id="balanceInfo" class="progressBadge" type="button" aria-haspopup="dialog" aria-controls="panel">
+   <span data-t="balance">ব্যালেন্স</span><b id="roundTotal">৳…</b>
+  </button>
+ </div>
+ <nav aria-label="Options">
+  <button id="lang" class="circle language" lang="bn">বাংলা</button>
+  <button id="audio" class="circle" data-icon="volume" data-label="mute"></button>
+  <button id="settings" class="circle" data-icon="sliders" data-label="settings"></button>
+  <button id="expand" class="circle" data-icon="expand" data-label="expand"></button>
+ </nav>
+</header>
+<main>
+ <section class="game" aria-label="Neon Rush">
+  <h1><!--WORDMARK--></h1>
+  <div class="prize" id="prize">
+   <div class="wing"></div><div class="prizetext"><strong id="outcome" role="status" aria-live="polite">১০ স্পিনে ৮ জয় · ৩ জ্যাকপট</strong></div><div class="wing"></div>
+  </div>
+  <div class="cabinet">
+   <div class="frame">
+    <div class="bulbs left"></div><div class="bulbs right"></div>
+    <div class="screen">
+     <div id="reels" aria-hidden="true"><div class="reel"></div><div class="reel"></div><div class="reel"></div></div>
+     <div class="payline"></div>
+     <div id="holds" hidden><button type="button" class="hold"></button><button type="button" class="hold"></button><button type="button" class="hold"></button></div>
+     <button id="jackpotFlag" type="button" aria-haspopup="dialog" hidden>
+      <span id="awardLabel">জ্যাকপট</span><strong id="jackpotValue"></strong>
+     </button>
+     <div id="burst" aria-hidden="true"></div>
+    </div>
+    <div class="pointer a"></div><div class="pointer b"></div>
+   </div>
+   <div class="deck">
+    <button id="auto" type="button" aria-pressed="false"><i id="autoIcon"></i><span id="autoLabel">অটো স্পিন</span></button>
+    <button id="spin" type="button"><i data-icon="spin"></i><span data-t="spin">Spin</span></button>
+    <button id="amountButton" type="button" aria-haspopup="dialog" aria-controls="panel">
+     <span class="costLabel" data-t="perSpin">প্রতি স্পিন</span>
+     <span class="costValue"><b id="amountValue">৳৫</b><i data-icon="chevron"></i></span>
+    </button>
+   </div>
+  </div>
+  <div class="below">
+   <button id="help" aria-haspopup="dialog"><i data-icon="info"></i><span data-t="help">নিয়ম</span></button>
+   <button id="summary" aria-haspopup="dialog"><i data-icon="summary"></i><span data-t="dashboard">ড্যাশবোর্ড</span></button>
+   <button id="history" aria-haspopup="dialog"><i data-icon="history"></i><span data-t="history">ইতিহাস</span></button>
+  </div>
+  <p id="promoInfo" role="status" hidden></p>
+  <p id="nextInfo" data-t="note">ভার্চুয়াল টাকা · নগদ পুরস্কার নেই</p>
+  <div class="notice" id="profileMessage" hidden role="status"></div>
+ </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <header class="panelTop"><button class="circle" id="dashBack" data-icon="grid" data-label="dashboard" hidden></button><h2 id="panelTitle"></h2><button id="close" class="circle" data-label="close" data-icon="close"></button></header>
+ <div id="content"></div>
+</dialog>
+<script>
+'use strict';
+/*PROFILES*/
+/*CITY*/
+/*APP*/
+</script>
+<!--FONTLICENSE-->
+</body>
+</html>

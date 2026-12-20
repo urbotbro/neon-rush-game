@@ -1,0 +1,1 @@
+ALTER TABLE `nr_spins` ADD `exact_totals` text;

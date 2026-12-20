@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build-portable.mjs",
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source": "/", "destination": "/api/game"},
+    {"source": "/admin", "destination": "/api/admin"}
+  ]
+}

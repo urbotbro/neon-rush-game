@@ -1,0 +1,143 @@
+﻿NEON RUSH   |   নিজের Windows PC ও Vercel-এ চালানোর কপি
+==========================================================
+
+শুধু গেম শেয়ার করতে চাইলে এখানেই কাজ শেষ
+https://neon-rush-arcade-93b7.ariyanhridoy14.chatgpt.site/
+
+নতুন কপির কাজ
+---------------
+
+এই প্যাকেজে গেম, অ্যাডমিন, বাংলা ও ইংরেজি UI, সার্ভার এবং ডেটাবেস
+তৈরির কোড আছে। আগের মতোই প্রতি ১০ স্পিনে ৮টি জয়, তার মধ্যে ৩টি
+জ্যাকপট। এটা ভার্চুয়াল প্রোমো গেম। টাকা জমা বা তোলার ব্যবস্থা নেই।
+
+এখানে প্লেয়ারদের ChatGPT লগইন লাগবে না। টেস্ট নম্বর ও গেমের
+পাসওয়ার্ড দিয়ে রেজিস্টার করতে হবে। আসল ফোন নম্বর লাগবে না।
+একই সার্ভারে একটি টেস্ট নম্বর একবার ব্যবহার করা যাবে। নতুন প্রোফাইলে
+৳১,০০০ ভার্চুয়াল ব্যালেন্স থাকবে। লগইন তথ্য এবং রিকভারি কোড সেভ করুন।
+বর্তমান লাইভ সাইট, PC এবং নতুন Vercel সাইটের ডেটা আলাদা।
+
+১  •  Windows-এ নিজের কম্পিউটারে পরীক্ষা করুন
+-------------------------------------------------
+
+১. Node.js 24.x ইনস্টল করুন।  https://nodejs.org/
+২. ZIP-এ ডান ক্লিক করে Extract All দিন। উদাহরণ হিসেবে ফোল্ডারটি
+   D:\Neon-Rush-Vercel রাখুন। এর ভেতরে package.json ও vercel.json পাবেন।
+৩. Start-Windows.cmd ডাবল ক্লিক করুন। টার্মিনাল খোলা রাখুন।
+   বিকল্পভাবে VS Code-এ এই ফোল্ডার খুলে PowerShell-এ চালান
+
+   cd D:\Neon-Rush-Vercel
+   node local.mjs
+
+৪. গেম খুলুন       http://127.0.0.1:3333/
+   অ্যাডমিন খুলুন  http://127.0.0.1:3333/admin
+
+৫. প্রথমবার চালালে .local\config.json তৈরি হবে। সেখানে NR_ADMIN_KEY
+   এর মানটি কপি করে লোকাল অ্যাডমিন লগইনে দিন। উদ্ধৃতি চিহ্ন নেবেন না।
+   এই কী কাউকে দেবেন না। বন্ধ করতে টার্মিনালে Ctrl+C চাপুন।
+৬. এরপর আবার চালালে তথ্য থাকবে .local\neon.db ফাইলে। .local ফোল্ডার
+   গোপন রাখুন। লোকাল URL অন্য কেউ নিজের ফোন থেকে খুলতে পারবে না।
+
+শুধু লোকাল মোডে npm install বা Turso লাগবে না। পরীক্ষা চালাতে npm test
+ব্যবহার করুন। Node-এর experimental warning দেখালেও PASS লেখা আছে কি না দেখুন।
+
+২  •  Vercel-এর জন্য নতুন ডেটাবেস ও কী তৈরি করুন
+--------------------------------------------------
+
+১. https://turso.tech/ থেকে Turso Cloud-এ একটি নতুন খালি remote libSQL
+   ডেটাবেস তৈরি করুন। উদাহরণ হিসেবে নাম neon-rush-game। আগের কোনো
+   অ্যাপের ডেটাবেস ব্যবহার করবেন না। ডেটাবেসের URL ও লিখতে পারে এমন
+   একটি database token নিন। লিংকের ধরন libsql://নাম.turso.io।
+   টেবিলগুলো প্রথমবার সংযোগে অ্যাপ নিজেই বানাবে। SQL পেস্ট লাগবে না।
+২. VS Code-এ Neon-Rush-Vercel ফোল্ডার খুলে Terminal থেকে একবার চালান
+
+   node keys.mjs
+
+   দুটি আলাদা ৬৪ অক্ষরের মান পাবেন। ব্যক্তিগত পাসওয়ার্ড ম্যানেজারে রাখুন।
+   একই ডেটাবেসে আবার ডিপ্লয় করার সময় আগের NR_PEPPER রাখতে হবে।
+   এটি হারালে আগের গেম অ্যাকাউন্টে লগইন সমস্যা হবে।
+
+৩. Vercel-এর Production environment-এ এই চারটি নাম হুবহু ব্যবহার করুন।
+
+   TURSO_DATABASE_URL     উপরের ডেটাবেসের URL
+   TURSO_AUTH_TOKEN       ওই ডেটাবেসের read/write token
+   NR_PEPPER              node keys.mjs থেকে পাওয়া প্রথম মান
+   NR_ADMIN_KEY           node keys.mjs থেকে পাওয়া দ্বিতীয় মান
+
+   শুধু ডান পাশের মান বসাবেন। NAME= অংশ বা উদ্ধৃতি চিহ্ন পেস্ট করবেন না।
+   গোপন মান কখনো HTML, GitHub, .zip, চ্যাট বা স্ক্রিনশটে রাখবেন না।
+
+৩  •  GitHub ছাড়াই Vercel-এ প্রকাশ করুন
+-------------------------------------------
+
+১. নিরাপদে কাজের জন্য ZIP থেকে নতুন কপি Extract করে শুরু করতে পারেন।
+   command চালানোর আগে package.json, api, platform, src, server, drizzle,
+   vercel.json এবং public একই ফোল্ডারে আছে কি না দেখুন।
+   শুধু public বা HTML পাঠালে সার্ভার থাকবে না।
+
+২. PowerShell-এ ওই ফোল্ডার থেকে চালান
+
+   cd D:\Neon-Rush-Vercel
+   npx vercel@latest login
+   npx vercel@latest link
+
+৩. নিজের Vercel account/team বেছে নিন। নতুন project তৈরি করতে
+   existing project-এর প্রশ্নে No দিন। Project name যেমন neon-rush-game।
+   কোড কোন directory-তে আছে জানতে চাইলে ./ দিন। Framework Preset
+   জানতে চাইলে Other বেছে নিন। Node 24.x, Build Command
+   node build-portable.mjs এবং Output Directory public কনফিগে দেওয়া আছে।
+
+৪. https://vercel.com/dashboard থেকে ওই project-এ গিয়ে Settings >
+   Environment Variables খুলুন। Production বেছে উপরের চারটি মান সেভ
+   করুন। টোকেন ও দুই কী Secret বা Sensitive হিসেবে রাখুন।
+
+৫. এবার ওই ফোল্ডারের Terminal-এ চালান
+
+   npx vercel@latest --prod
+
+   ডিপ্লয় শেষে Vercel যে Production URL দেখাবে সেটিই নতুন কপির শেয়ার লিংক।
+   পুরোনো ChatGPT লিংক আগের মতোই কাজ করবে। Preview URL আলাদা হতে পারে।
+   কোনো মান বদলালে আবার Production-এ ডিপ্লয় করুন।
+
+৪  •  নিজের ডোমেইন
+---------------------
+
+Vercel-এর দেওয়া URL ব্যবহার করলে নিজের ডোমেইন কেনার দরকার নেই।
+নিজের ডোমেইন থাকলে project > Settings > Domains > Add Existing-এ
+যেমন play.example.com লিখুন। নিজের রেজিস্ট্রারের DNS-এ Vercel যে
+নাম, record type ও value দেখাবে তা হুবহু বসান। অন্য সাইট বা ইমেইলের
+রেকর্ড মুছবেন না। Verified ও HTTPS চালু হলে নতুন লিংকটি পরীক্ষা করুন।
+একটি মূল ঠিকানা ব্যবহার করলে প্লেয়ারদের বারবার লগইন করতে হবে না।
+
+৫  •  লাইভ করার পর পরীক্ষা
+----------------------------
+
+• নতুন URL খুলে টেস্ট প্রোফাইল বানান। স্পিন, হিসাব, রিফ্রেশের পর ব্যালেন্স
+  ও লগইন যাচাই করুন। কোনো বাস্তব তথ্য বা পেমেন্ট ব্যবহার করবেন না।
+• নতুন URL-এর শেষে /admin যোগ করুন। শুধু নিজের NR_ADMIN_KEY ব্যবহার
+  করুন। এক ঘণ্টা পর অ্যাডমিন সেশন শেষ হবে। কাজ শেষে লগআউট চাপুন।
+• অন্য ব্রাউজারে /admin খুলে নিশ্চিত করুন সেখানে আগে কী চায়।
+• 503 দেখালে project-এর চারটি মান, খালি libSQL ডেটাবেসের ঠিকানা ও
+  write token মিলিয়ে redeploy করুন। ডেটা মুছবেন না।
+• খরচ ও ব্যবহারসীমা আপনার Vercel ও Turso প্ল্যানের ওপর নির্ভর করবে।
+  এই প্যাকেজ কোনো হোস্টিং বা ডোমেইন নিজে থেকে কেনে না।
+
+কোডের ফোল্ডার
+----------------
+src/               ডিজাইন, গেম, প্রোফাইল ও অ্যাডমিন ইন্টারফেস
+server/            হিসাব, প্রোফাইল ও ড্যাশবোর্ডের TypeScript সোর্স
+platform/          লগইন, ডেটাবেস, অ্যাডমিন ও হোস্টিং কোড
+api/               Vercel Functions-এর তিনটি entry point
+drizzle/           ডেটাবেসের টেবিল
+compiled/          বিল্ড থেকে তৈরি হয়। src বা server বদলে npm run build দিন।
+smoke.mjs          আলাদা অস্থায়ী ডেটাবেসে স্বয়ংক্রিয় পরীক্ষা
+
+সহায়ক তথ্য
+-------------
+https://vercel.com/docs/cli/link
+https://vercel.com/docs/cli/deploy
+https://vercel.com/docs/environment-variables
+https://vercel.com/docs/domains/working-with-domains/add-a-domain
+https://docs.turso.tech/sdk/ts/quickstart
+https://docs.turso.tech/sdk/ts/reference
+

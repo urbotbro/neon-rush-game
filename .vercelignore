@@ -1,0 +1,10 @@
+.local/
+.env*
+node_modules/
+*.db*
+*.sqlite*
+*.log
+*.zip
+.git/
+.vercel/
+

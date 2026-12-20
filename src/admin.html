@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; connect-src 'self'; object-src 'none'">
+<title>অ্যাডমিন | Neon Rush</title>
+<style>/*FONTS*/
+/*ADMIN_STYLE*/</style></head>
+<body>
+<header><nav><div class="line"><!--WORDMARK--><span>অ্যাডমিন</span></div><div class="navLinks"><button id="supportButton"><span data-icon="chat"></span>সাপোর্ট <b id="pendingHelp" hidden></b></button><a href="/"><span data-icon="game"></span>গেমে ফিরুন</a></div></nav></header>
+<main>
+ <section class="top between">
+  <div><h1>প্লেয়ার ব্যবস্থাপনা</h1><p class="sub">গত ৫ মিনিটে অনলাইনে থাকা প্লেয়ারদের সক্রিয় দেখানো হয়।</p></div>
+  <div class="tools"><span class="stamp" id="clock"></span><button id="exitDesk">লগআউট</button><button id="refresh"><span data-icon="refresh"></span>রিফ্রেশ</button></div>
+ </section>
+ <div id="cards" aria-label="প্লেয়ার ফিল্টার"></div>
+ <p id="error" role="alert"></p>
+ <div class="insights">
+  <section id="gameStats" class="box" aria-labelledby="reportTitle">
+   <div class="between">
+    <h2 id="reportTitle"><span data-icon="chart"></span>খেলার রিপোর্ট</h2>
+    <div id="periods" role="group" aria-label="রিপোর্টের সময়">
+     <button data-period="today" aria-pressed="true">আজ</button>
+     <button data-period="week" aria-pressed="false">গত ৭ দিন</button>
+     <button data-period="all" aria-pressed="false">সব সময়</button>
+    </div>
+   </div>
+   <div class="results">
+    <div class="ring" id="ring"><div><b id="rate">…</b><span>জয়ের হার</span></div></div>
+    <div class="metric"><span>মোট স্পিন</span><b id="game-spins">…</b></div>
+    <div class="metric win"><span>জয়</span><b id="game-wins">…</b></div>
+    <div class="metric loss"><span>হার</span><b id="game-losses">…</b></div>
+    <div class="metric jackpot"><span><em data-icon="trophy"></em>জ্যাকপট</span><b id="game-jackpots">…</b></div>
+   </div>
+   <div class="secondary"><span>খেলেছেন <b id="game-players">…</b> জন</span><span>সম্পূর্ণ রাউন্ড <b id="game-rounds">…</b></span><span>সেরা ব্যালেন্স <b id="game-best">…</b></span></div>
+   <p id="neutral" class="sub" hidden></p>
+  </section>
+  <section class="box schedule" aria-label="প্রোমো">
+   <div class="between"><h2><span data-icon="calendar"></span>প্রোমোর সময়</h2><span class="status" id="state">…</span></div>
+   <div class="windowDates">
+    <div><span>শুরু</span><b id="startsText">…</b></div>
+    <div><span>শেষ</span><b id="endsText">…</b></div>
+   </div>
+   <button type="button" id="editWindow" disabled><span data-icon="edit"></span>সময় ঠিক করুন</button>
+  </section>
+ </div>
+ <section class="box directory">
+  <div class="between toolbar">
+   <div><h2 id="heading">সব প্লেয়ার</h2><p class="sub" id="scope">আজকের ফলাফল · বর্তমান ব্যালেন্স</p></div>
+   <label class="search"><span data-icon="find"></span><input id="query" type="search" inputmode="numeric" enterkeyhint="search" autocomplete="off" placeholder="প্লেয়ার আইডি দিয়ে খুঁজুন" aria-label="প্লেয়ার আইডি দিয়ে খুঁজুন"></label>
+  </div>
+  <div class="row head"><span>প্লেয়ার আইডি</span><span>অবস্থা</span><span>ব্যালেন্স</span><span>স্পিন</span><span>জয়</span><span>হার</span><span>জ্যাকপট</span><span>শেষ লগইন</span><span>অ্যাকশন</span></div>
+  <div id="rows" aria-live="polite"></div>
+  <div class="between" id="pages" hidden><span id="page"></span><div class="line"><button id="prev">আগের</button><button id="next">পরের</button></div></div>
+ </section>
+ <footer><span>সময় অঞ্চল · ঢাকা (UTC+6)</span><span>ভার্চুয়াল ব্যালেন্স · নগদ পুরস্কার নেই</span><span>শুধু মালিকের জন্য</span></footer>
+</main>
+<dialog id="popup" aria-labelledby="title">
+ <div class="between modalTop"><h2 id="title"></h2><button id="close" data-icon="close" aria-label="বন্ধ করুন"></button></div>
+ <p id="alert" role="alert"></p>
+ <div id="playerInfo" hidden></div>
+ <div class="detailNav" id="detailNav" hidden><button id="gameTab">খেলার ইতিহাস</button><button id="accountTab">অ্যাকাউন্ট</button></div>
+ <div id="detail"></div>
+</dialog>
+<dialog id="windowDialog" aria-labelledby="windowTitle">
+ <div class="between modalTop"><h2 id="windowTitle">প্রোমোর সময় ঠিক করুন</h2><button id="closeWindow" data-icon="close" aria-label="বন্ধ করুন"></button></div>
+ <form id="windowForm" novalidate>
+  <p class="info">ঢাকার সময় (UTC+6) অনুযায়ী তারিখ ও সময় দিন। কোনো ঘর খালি রাখলে সেই দিকের সময়সীমা থাকবে না।</p>
+  <label for="starts">শুরুর সময়</label>
+  <input id="starts" type="datetime-local" step="60" min="2000-01-01T00:00" max="2099-12-31T23:59">
+  <label for="ends">শেষের সময়</label>
+  <input id="ends" type="datetime-local" step="60" min="2000-01-01T00:00" max="2099-12-31T23:59">
+  <button type="button" id="clearWindow">সময়সীমা সরান</button>
+  <p id="windowPreview" role="status"></p>
+  <p class="info">সময়ের বাইরে নতুন স্পিন বন্ধ থাকবে। ব্যালেন্স, রাউন্ড ও ইতিহাস আগের মতো থাকবে।</p>
+  <p id="windowError" role="alert"></p>
+  <div class="line actions"><button type="button" id="cancelWindow">বাতিল</button><button type="submit" id="saveWindow">সেভ করুন</button></div>
+ </form>
+</dialog>
+<dialog id="desk" aria-labelledby="deskTitle">
+ <div class="between modalTop"><h2 id="deskTitle">সাপোর্ট ইনবক্স</h2><button id="deskClose" aria-label="বন্ধ করুন" data-icon="close"></button></div>
+ <div class="detailNav"><button id="inbox" aria-pressed="true">উত্তর বাকি</button><button id="completed" aria-pressed="false">উত্তর দেওয়া হয়েছে</button></div>
+ <p id="deskError" role="alert"></p><div id="questions"></div>
+ <button type="button" id="deskMore" hidden>আরও দেখুন</button>
+</dialog>
+<p id="toast" role="status" hidden></p>
+<script>/*DASHBOARD*/</script>
+<!--FONTLICENSE--></body></html>

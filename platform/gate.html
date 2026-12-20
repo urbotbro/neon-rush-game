@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Rush · অ্যাডমিন</title><meta name="robots" content="noindex,nofollow">
+<style>*{box-sizing:border-box}body{background:radial-gradient(ellipse at 40% 20%,#401961,#0d0820 74%);display:grid;place-items:center;margin:0;padding:18px;min-height:100svh;color:#f1e9ff;font:16px system-ui}form{width:min(390px,100%);border:1px solid #8458ad;border-radius:24px;background:#1d1037ef;padding:28px}b,a{color:#72fff5}h1{font-size:1.6em;margin:8px 0 22px}input,button{width:100%;font:inherit;border-radius:12px;padding:12px 14px;margin-top:10px;color:white;background:#140d2d;border:1px solid #72528a}button{background:#c61275;font-weight:bold;cursor:pointer}p{color:#ffb5c2;font-size:.92em}a{display:block;text-align:center}</style></head>
+<body><form id="unlock" method="post" autocomplete="off">
+<b>NEON RUSH</b><h1>অ্যাডমিন লগইন</h1>
+<label for="key">অ্যাডমিন কী</label><input type="password" id="key" required maxlength="64" autocomplete="current-password">
+<button type="submit">লগইন</button><p id="status" role="alert"></p><a href="/">গেমে ফিরুন</a></form>
+<script>
+const field=document.getElementById('key'),msg=document.getElementById('status');
+document.getElementById('unlock').onsubmit=async event=>{
+ event.preventDefault();msg.textContent='যাচাই হচ্ছে…';
+ const key=field.value.trim();field.value='';
+ try{
+  const res=await fetch('/api/account',{method:'POST',headers:{'X-Neon':'1','Content-Type':'application/json'},body:JSON.stringify({action:'openOwner',key})});
+  if(res.ok){location.replace('/admin');return}
+  msg.textContent=res.status===429?'এক মিনিট পর আবার চেষ্টা করুন।':res.status===503?'সার্ভার সেটিংস পরীক্ষা করুন।':'কী মেলেনি।'
+ }catch{msg.textContent='সংযোগ পরীক্ষা করুন।'}
+}
+</script>
+</body></html>

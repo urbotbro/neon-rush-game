@@ -59,7 +59,6 @@ const words={
  detached:['Your old authenticator has been disconnected.','আগের Authenticator সংযোগ সরানো হয়েছে।'],
  wrongPass:['Check your number and game password.','নম্বর বা পাসওয়ার্ড মেলেনি।'],
  back:['Back','ফিরুন'],proceed:['Continue','এগিয়ে যান'],
- savedLogin:['You stay signed in on this browser until you log out.','লগআউট না করা পর্যন্ত এই ব্রাউজারে লগইন থাকবে।'],
  storage:['Could not remember this profile. Allow site storage and sign in again.','লগইন সেভ করা যায়নি। ব্রাউজারে সাইটের ডেটা রাখার অনুমতি দিয়ে আবার লগইন করুন।'],
  offlineLogout:['Signed out here. Server sign-out was not confirmed.','এখানে লগআউট হয়েছে। সার্ভারে লগআউট নিশ্চিত করা যায়নি।'],
  hideSecret:['Hide','লুকান'],showSecret:['Reveal','দেখুন'],
@@ -176,7 +175,7 @@ function account(){
  if(guest)return welcomePanel();
  if(!session){authPanel(false);return}
  openPanel('profile',details([row('playerId','#'+session.id),row('balance',balanceText())])+`
-  <p class="small">${t(session.tag?'savedLogin':'storage')}</p>
+  ${session.tag?'':'<p class="small">'+t('storage')+'</p>'}
   <button class="secureRow" id="dashLink">${icon('grid')}<span>${t('dashboard')}</span></button>
   <button class="secureRow" id="rotate">${icon('refreshKey')}<span>${t('rotate')}</span></button>
   <div class="actions"><button id="logout" class="action">${t('logout')}</button><button id="return" class="primary">${t('close')}</button></div>`);

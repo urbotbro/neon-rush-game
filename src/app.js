@@ -66,7 +66,6 @@ const words={
 
  balance:['Balance','ব্যালেন্স'],spin:['Spin','স্পিন'],lastwin:['Best round balance','রাউন্ড শেষে সর্বোচ্চ ব্যালেন্স'],
  help:['Rules','নিয়ম'],history:['History','ইতিহাস'],summary:['My stats','সারাংশ'],
- note:['Virtual taka · No cash prizes','ভার্চুয়াল টাকা · নগদ পুরস্কার নেই'],
  close:['Close','বন্ধ করুন'],done:['Got it','বুঝেছি'],settings:['Settings','সেটিংস'],mute:['Mute sound','সাউন্ড বন্ধ করুন'],
  sound:['Turn on sound','সাউন্ড চালু করুন'],soundLabel:['Sound','সাউন্ড'],language:['Language','ভাষা'],
  expand:['Full screen','পূর্ণ স্ক্রিন'],collapse:['Exit full screen','পূর্ণ স্ক্রিন থেকে বের হন'],

@@ -340,7 +340,7 @@ function showOverview(){
  if(!session)return account();
  message('summary',details([row('balance',balanceText()),row('lastChange',play?.amount?signed(play.change):'…'),row('perSpin',taka(amount)),row('turns',fmt(play?.turn||0)),row('rounds',fmt(Math.floor((play?.promo_turn||0)/rules.interval))),row('lastwin',taka(play?.best||0))])+
  `<div class="stats">${[['pair',play?.pairs],['triple',play?.triples],['seven',play?.specials]].map(([k,v])=>`<div><span>${t(k)}</span><b>${fmt(v||0)}</b></div>`).join('')}</div>
- <p class="small">${t('note')}</p>`)
+ ${Object.hasOwn(words,'note')?'<p class="small">'+t('note')+'</p>':''}`)
 }
 async function showPlays(before='',trail=[],fromDash=false){
  if(rolling)return;

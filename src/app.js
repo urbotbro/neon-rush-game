@@ -71,7 +71,6 @@ const words={
  close:['Close','বন্ধ করুন'],done:['Got it','বুঝেছি'],settings:['Settings','সেটিংস'],mute:['Mute sound','সাউন্ড বন্ধ করুন'],
  sound:['Turn on sound','সাউন্ড চালু করুন'],soundLabel:['Sound','সাউন্ড'],language:['Language','ভাষা'],
  expand:['Full screen','পূর্ণ স্ক্রিন'],collapse:['Exit full screen','পূর্ণ স্ক্রিন থেকে বের হন'],
- privacy:['Profiles are saved on this server. Use the same game number and password on other devices. Sign out on shared devices.','প্রোফাইল এই সার্ভারে সেভ হয়। অন্য ডিভাইসে একই গেম নম্বর ও পাসওয়ার্ড ব্যবহার করুন। শেয়ার করা ডিভাইসে খেলার পর লগআউট করুন।'],
 
 };
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
@@ -425,7 +424,6 @@ function showSettings(){
  openPanel('settings',`<label class="row"><strong>${t('soundLabel')}</strong>
   <input type="checkbox" id="switchSound" role="switch" ${options.sound?'checked':''}></label>
   <div class="row section"><strong>${t('language')}</strong><button class="circle language" id="switchLang">${options.bn?'English':'বাংলা'}</button></div>
-  <p class="section small">${t('privacy')}</p>
   ${!session&&!guest&&site.siteLogout?'<a class="authLink siteExit" id="siteExit" target="_top" rel="noopener">'+t('siteSignOut')+'</a>':''}
   <div class="actions"><button class="action" id="openSummary">${t('summary')}</button><button class="primary" id="return">${t('close')}</button></div>`);
  if(!session&&!guest&&site.siteLogout)$('siteExit').href=site.siteLogout;

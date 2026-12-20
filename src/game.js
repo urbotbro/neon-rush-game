@@ -328,17 +328,14 @@ function lineup(faces,held=-1){
 function showRules(){
  if(rolling)return;
  const scores=[['111','seven'],['555','diamond'],['333','triple'],['303','pair'],['462',2],['473',3],['402','miss']];
- message('help',`<p class="gold"><b>${t('challenge')}</b></p><p>${t('guide')}</p>
- <p class="tip">${t('costHint')}</p><p class="small section">${t('recoveryRule')}</p>
- <div class="row prizeHeader"><span>${t('perSpin')} ${taka(amount)}</span><span>${t('net')}</span></div>
+ message('help',`<p class="small">${t('recoveryRule')}</p>
+ <div class="row prizeHeader"><span>${t('perSpin')} ${taka(amount)}</span> <span>${t('net')}</span></div>
  ${scores.map(([faces,k])=>{
    const multiplier=typeof k==='number';
    const gain=multiplier?(k-1)*amount:k==='miss'?-amount:rules.awards[k];
    const label=multiplier?fmt(k)+'×':t(k==='triple'?'others':k);
    return `<div class="prizeRow">${lineup(faces)}<span>${label}</span><b class="${gain<0?'loss':'gain'}">${signed(gain)}</b></div>`
- }).join('')}
- <p class="small section">${t('math')}</p>
- <p class="small section">${t('holdRule')}</p><p class="section small">${t('autoRule')}</p><p class="small securityNote">${t('note')}</p>`)
+ }).join('')}`)
 }
 function showOverview(){
  if(rolling)return;

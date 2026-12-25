@@ -23,14 +23,12 @@ const icons={
  close:'<path d="M6 6l12 12M6 18L18 6"/>'
 };
 const words={
- tryNote:['Simulation · No real deposits or withdrawals','সিমুলেশন · আসল টাকা জমা বা তোলা যায় না'],
- tryIn:['Deposit · Simulation','Deposit · সিমুলেশন'],tryOut:['Withdraw · Simulation','Withdraw · সিমুলেশন'],
+ tryIn:['Deposit','Deposit'],tryOut:['Withdraw','Withdraw'],
  login:['Log in','লগইন'],registration:['Register','রেজিস্টার'],logout:['Log out','লগআউট'],
  profile:['My profile','আমার প্রোফাইল'],account:['Player profile','প্লেয়ার প্রোফাইল'],join:['Create profile','প্রোফাইল তৈরি করুন'],
  welcomeTitle:['Start playing','খেলা শুরু করুন'],
  siteSignIn:['Open the game','গেম খুলুন'],
  siteSignOut:['Sign out of this site','এই সাইট থেকে সাইন আউট করুন'],
- promoText:['Virtual game · Preset results · No cash prizes','ভার্চুয়াল খেলা · ফল পূর্বনির্ধারিত · নগদ পুরস্কার নেই'],
  mobileNumber:['Mobile number','মোবাইল নম্বর'],
  playerId:['Player ID','প্লেয়ার আইডি'],mobile:['Number','নম্বর'],pw:['Game password','গেমের পাসওয়ার্ড'],
  pwHint:['At least 8 characters','অন্তত ৮টি অক্ষর'],show:['Show password','পাসওয়ার্ড দেখুন'],hide:['Hide password','পাসওয়ার্ড লুকান'],
@@ -477,7 +475,7 @@ if(window.visualViewport){
  let bus;
  try{bus=new BroadcastChannel('neon-rush.local-examples.v1')}catch{}
  const warning=()=>`<p class="tryAlert">${t('tryNote')}${copy('. No change to game balance.','। গেমের ব্যালেন্স বদলাবে না।')}</p>`;
- const rulesNote=()=>`<p class="small">${copy('Promotional results are preset for each 10-spin round. There are no cash prizes.','প্রতি ১০ স্পিনের ফল আগে থেকেই নির্ধারিত। কোনো নগদ পুরস্কার নেই।')}</p>`;
+ const rulesNote=()=>`<p class="small">${copy('')}</p>`;
  const post=item=>bus.postMessage({task:'sample',ref:item.ref,units:item.units});
  function clear(kind){
    const item=examples.get(kind);

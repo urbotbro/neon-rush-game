@@ -1,4 +1,5 @@
 const icons={
+ withdrawArrow:'<path d="M13 5h6v6m0-6L9 15M9 5H5v14h14v-4"/>',
  chevron:'<path d="m6 9 6 6 6-6" stroke-width="2.5"/>',
  auto:'<path d="M3.7 10a8.4 8.4 0 0 1 14.5-4L21 9m0-5v5h-5M20.3 14a8.4 8.4 0 0 1-14.5 4L3 15m0 5v-5h5"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
  square:'<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/>',
@@ -22,6 +23,8 @@ const icons={
  close:'<path d="M6 6l12 12M6 18L18 6"/>'
 };
 const words={
+ tryNote:['Simulation · No real deposits or withdrawals','সিমুলেশন · আসল টাকা জমা বা তোলা যায় না'],
+ tryIn:['Deposit · Simulation','Deposit · সিমুলেশন'],tryOut:['Withdraw · Simulation','Withdraw · সিমুলেশন'],
  login:['Log in','লগইন'],registration:['Register','রেজিস্টার'],logout:['Log out','লগআউট'],
  profile:['My profile','আমার প্রোফাইল'],account:['Player profile','প্লেয়ার প্রোফাইল'],join:['Create profile','প্রোফাইল তৈরি করুন'],
  welcomeTitle:['Start playing','খেলা শুরু করুন'],
@@ -463,3 +466,138 @@ if(window.visualViewport){
  window.visualViewport.addEventListener('scroll',fit);
  fit()
 }
+
+// Fictional examples only. The review tab receives a generated reference and a
+// sample size. Nothing here reads the player account or changes game credits.
+;(() => {
+ const copy=(en,bn)=>options.bn?bn:en;
+ const providers={B:'bKash',N:'Nagad'};
+ const masks={B:'01XXX-XXX-001',N:'01XXX-XXX-002'};
+ const examples=new Map();
+ let bus;
+ try{bus=new BroadcastChannel('neon-rush.local-examples.v1')}catch{}
+ const warning=()=>`<p class="tryAlert">${t('tryNote')}${copy('. No change to game balance.','। গেমের ব্যালেন্স বদলাবে না।')}</p>`;
+ const rulesNote=()=>`<p class="small">${copy('Promotional results are preset for each 10-spin round. There are no cash prizes.','প্রতি ১০ স্পিনের ফল আগে থেকেই নির্ধারিত। কোনো নগদ পুরস্কার নেই।')}</p>`;
+ const post=item=>bus.postMessage({task:'sample',ref:item.ref,units:item.units});
+ function clear(kind){
+   const item=examples.get(kind);
+   if(item)bus.postMessage({task:'remove',ref:item.ref});
+   examples.delete(kind);
+ }
+ function showResult(kind){
+   const item=examples.get(kind);
+   const state=item.state==='yes'?copy('Sample approved','নমুনা অনুমোদিত'):
+     item.state==='no'?copy('Sample rejected','নমুনা বাতিল'):copy('Waiting for review','অনুমোদনের অপেক্ষায়');
+   const pending=item.state==='wait';
+   const tip=pending?copy('Review this sample from the admin tab in the same browser. Refreshing the game clears it.',
+     'এই ব্রাউজারের অন্য ট্যাবে অ্যাডমিন প্যানেল থেকে নমুনাটি পর্যালোচনা করুন। গেম রিফ্রেশ করলে নমুনা মুছে যাবে।'):
+     copy('This decision represents a simulation only. No funds moved.','এটি সিমুলেশনের সিদ্ধান্ত। কোনো টাকা লেনদেন হয়নি।');
+   openPanel(kind,`<div class="trySheet" id="${kind}Result">
+     ${warning()}
+     <div class="tryStatus" role="status">
+      <b>${providers[item.provider]} · ৳${item.units.toLocaleString(options.bn?'bn-BD':'en-US')}</b>
+      <code>${item.ref}</code><strong>${state}</strong><p class="small">${tip}</p>
+     </div>
+     <div class="actions"><button type="button" class="action" id="tryAgain">${pending?t('cancel'):copy('New sample','নতুন নমুনা')}</button>
+     <button type="button" class="primary" id="tryDone">${t('close')}</button></div>
+    </div>`);
+   $('tryAgain').onclick=()=>{clear(kind);if(pending)panel.close();else openExample(kind)};
+   $('tryDone').onclick=()=>panel.close();
+ }
+ function openExample(kind){
+   if(rolling||authPending)return;
+   if(examples.has(kind))return showResult(kind);
+   const incoming=kind==='tryIn';
+   openPanel(kind,`<div class="trySheet">
+    ${warning()}
+    <strong>${copy('Choose a method','মাধ্যম বেছে নিন')}</strong>
+    <div class="tryOptions"><button type="button" id="tryBk" aria-pressed="false">bKash</button>
+    <button type="button" id="tryNg" aria-pressed="false">Nagad</button></div>
+    <form id="tryFields" autocomplete="off" novalidate hidden>
+     <div class="row tryLine"><span>${copy('Sample agent','নমুনা এজেন্ট')}</span><code id="tryAgent"></code></div>
+     <div class="row"><label for="tryUnits">${copy('Sample amount','নমুনার পরিমাণ')}</label><span id="tryRange" class="small">৳100 – ৳25,000</span></div>
+     <input id="tryUnits" inputmode="numeric" maxlength="12" placeholder="${copy('Example: 500','যেমন ৫০০')}" aria-describedby="tryRange">
+     <div class="row"><code id="tryRef"></code>
+       ${incoming?`<button type="button" id="tryUse" disabled>${copy('Use sample ID','নমুনা আইডি বসান')}</button>`:''}</div>
+     ${incoming?`<label for="tryId">${copy('Sample TrxID','নমুনা TrxID')}</label>
+       <input id="tryId" disabled spellcheck="false" maxlength="30" placeholder="${copy('Paste the sample ID only','শুধু উপরের নমুনা আইডি পেস্ট করুন')}">`:''}
+     <p id="tryError" role="alert"></p>
+     <button type="submit" class="primary" id="trySubmit" disabled>${copy('Send sample for review','অনুমোদনের জন্য নমুনা পাঠান')}</button>
+    </form>
+    ${rulesNote()}</div>`);
+   const form=$('tryFields'),units=$('tryUnits'),error=$('tryError');
+   const value=()=>{
+     const str=units.value.trim().replace(/[০-৯]/g,d=>String(d.charCodeAt(0)-0x9e6));
+     return /^[1-9][0-9]{2,4}$/.test(str)&&Number(str)<=25000?Number(str):0;
+   };
+   let provider='',sample=null;
+   function reset(){
+     const n=value();
+     sample=n&&provider?{
+       ref:'TEST-'+(incoming?'D':'W')+'-'+provider+'-'+crypto.randomUUID().slice(0,8).toUpperCase(),
+       provider,units:n,state:'wait'
+     }:null;
+     $('tryRef').textContent=sample?sample.ref:copy('Enter an amount','পরিমাণ লিখুন');
+     $('trySubmit').disabled=!sample||!bus;
+     if(incoming){
+       $('tryId').value='';
+       $('tryId').disabled=$('tryUse').disabled=!sample;
+     }
+     error.textContent=!bus?copy('This browser cannot connect the two tabs.','এই ব্রাউজারে দুই ট্যাব যুক্ত করা যাচ্ছে না।'):
+       units.value.trim()&&!n?copy('Use a whole number from 100 to 25,000.','১০০ থেকে ২৫,০০০ পর্যন্ত পূর্ণ সংখ্যা লিখুন।'):'';
+   }
+   for(const [id,key] of [['tryBk','B'],['tryNg','N']]){
+     $(id).onclick=()=>{
+       if(provider!==key){
+         provider=key;
+         $('tryBk').setAttribute('aria-pressed',String(key==='B'));
+         $('tryNg').setAttribute('aria-pressed',String(key==='N'));
+         $('tryAgent').textContent=masks[key];
+         form.hidden=false;reset();
+       }
+       units.focus();
+     };
+   }
+   units.oninput=reset;
+   function match(text){
+     const ok=sample&&text.trim().toUpperCase()===sample.ref;
+     $('tryId').value=ok?sample.ref:'';
+     error.textContent=ok?'':copy('Use only the sample ID shown above.','শুধু উপরের নমুনা আইডি ব্যবহার করুন।');
+     return ok;
+   }
+   if(incoming){
+     $('tryUse').onclick=()=>{if(sample)match(sample.ref)};
+     $('tryId').onpaste=e=>{e.preventDefault();match(e.clipboardData.getData('text'))};
+     $('tryId').oninput=()=>{
+       const text=$('tryId').value.trim().toUpperCase();
+       if(sample&&!sample.ref.startsWith(text))match('');
+       else error.textContent='';
+     };
+   }
+   form.onsubmit=e=>{
+     e.preventDefault();
+     if(!sample||!bus||examples.has(kind))return;
+     if(sample.units!==value())return reset();
+     if(incoming&&!match($('tryId').value))return;
+     examples.set(kind,sample);
+     post(sample);showResult(kind);
+   };
+ }
+ if(bus)bus.onmessage=({data})=>{
+   if(data?.task==='ready'){
+     for(const item of examples.values())if(item.state==='wait')post(item);
+   }else if(data?.task==='review'&&['yes','no'].includes(data.choice)){
+     for(const [kind,item] of examples){
+       if(item.state!=='wait'||data.ref!==item.ref||data.units!==item.units)continue;
+       item.state=data.choice;
+       bus.postMessage({task:'remove',ref:item.ref});
+       if(panel.open&&$(kind+'Result'))showResult(kind);
+     }
+   }
+ };
+ for(const id of ['tryIn','tryOut'])$(id).onclick=()=>openExample(id);
+ window.addEventListener('pagehide',()=>{
+   for(const kind of examples.keys())clear(kind);
+   if(panel.open&&body.querySelector('.trySheet'))panel.close();
+ });
+})();

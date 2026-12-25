@@ -198,3 +198,12 @@ dialog .ops{margin-top:20px}dialog .ops button,.actions button{min-height:44px}
 
 #exitDesk{border:1px solid var(--border);color:#ffbdd1;background:#281632;border-radius:10px;padding:9px 12px}
 .tools{flex-wrap:wrap}
+
+#sampleDesk{margin:0 0 18px;padding:16px 20px;background:linear-gradient(115deg,#24203f,#17182f)}
+#sampleHeading{color:var(--mint);margin-bottom:5px}
+#sampleEmpty{margin-top:10px}
+#sampleQueue article{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#sampleQueue code{display:block;color:var(--lilac);font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}
+#sampleQueue button{min-height:44px}
+#sampleQueue .good{border-color:#60efcf66;background:#60efcf0e}
+@media(max-width:480px){#sampleDesk{padding:14px}#sampleQueue .line{width:100%}#sampleQueue button{flex:1}}

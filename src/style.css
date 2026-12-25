@@ -614,3 +614,35 @@ a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
  #siteLogin{height:38px;font-size:.8rem;padding-inline:8px}
  #siteLogin i{display:none}
 }
+
+/* The simulated wallet is accessible before login, independently of play. */
+.moneyTry{width:min(356px,96%);margin:0 auto clamp(10px,2cqw,17px);display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.moneyTry button{min-height:44px;font-size:1rem;border-radius:99px;box-shadow:inset 0 1px #ffffff30,0 3px 12px #100421a8}
+.moneyTry .icon{width:1.2em;height:1.2em}
+#tryIn{background:linear-gradient(#a8ffef,#52e4dd);border:1px solid #a7ffff;color:#170e32}
+#tryOut{background:linear-gradient(#482353,#241337);border:1px solid #f280c1;color:#ffd1ec}
+#tryNote{grid-column:1/-1;font-size:clamp(.82rem,3.5cqw,.92rem);font-weight:700;line-height:1.4;color:#f0e5ff;text-shadow:0 1px 5px #080215;text-wrap:balance}
+@media(min-width:1051px) and (min-height:581px){.game{width:min(90vw,70svh,820px)}}
+@media(min-width:701px) and (max-width:1050px) and (min-height:581px){main{padding-top:69px}.game{width:min(88vw,65svh)}}
+@media(max-height:580px) and (orientation:landscape){main{padding-top:54px}.moneyTry{width:min(330px,95%)}}
+@media(max-width:700px) and (orientation:portrait){.moneyTry{margin:2px auto 10px;gap:6px 10px}.game{width:min(92vw,49svh,510px)}}
+.trySheet{display:grid;gap:14px}
+.trySheet .tryAlert{font-size:.94rem;padding:11px 13px;color:#ffe48c;border-radius:13px;background:#ffce4812;border:1px solid #fabe493d}
+.tryOptions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tryOptions button{border:1px solid #ae9cd361;border-radius:13px;background:#110d28;min-height:50px;color:#ff99c6;font-size:1.1rem}
+.tryOptions button+button{color:#ffb17a}
+.tryOptions button[aria-pressed=true]{background:#ffffff12;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.tryOptions button[aria-pressed=true]::before{content:'✓'}
+.trySheet code{color:var(--mint);font:600 .93rem/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.trySheet .row{flex-wrap:wrap;gap:5px 10px}
+.trySheet .tryLine{padding:10px 0;border-bottom:1px solid var(--line)}
+#tryFields{display:grid;gap:12px}
+#tryFields label{font-weight:700}
+#tryFields input{width:100%;min-width:0;min-height:46px;background:#100b23;border-radius:11px;border:1px solid #9673ce88;padding:9px 12px;cursor:text}
+#tryFields input::placeholder{color:#b8a9ce}
+#tryFields #tryUse{flex:none;min-height:40px;color:var(--mint);border-radius:10px;padding:6px 10px;background:#5dffef12}
+#tryError{color:#ffb2c7}
+#tryError:empty{display:none}
+.trySheet .actions{margin:0}
+.trySheet .tryStatus{border:1px solid var(--line);padding:13px;border-radius:14px;background:#ffffff08}
+.tryStatus strong,.tryStatus code{display:block;margin:6px 0}

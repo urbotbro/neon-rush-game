@@ -290,3 +290,49 @@ $('exitDesk').onclick=async()=>{
 };
 window.addEventListener('pagehide',()=>{document.body.hidden=true});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+
+// Same-browser simulation, outside the account system. Never display arbitrary
+// strings, accept real references or issue any account or payment operation.
+;(() => {
+ const list=$('sampleQueue'),hint=$('sampleEmpty');
+ const rows=new Map();
+ let bus;
+ try{bus=new BroadcastChannel('neon-rush.local-examples.v1')}
+ catch{hint.textContent='এই ব্রাউজারে দুই ট্যাব যুক্ত করা যাচ্ছে না।';return}
+ function remove(ref){
+   rows.get(ref)?.remove();
+   rows.delete(ref);
+   hint.hidden=rows.size!==0;
+ }
+ bus.onmessage=({data})=>{
+   if(data?.task==='remove'){remove(data.ref);return}
+   if(data?.task!=='sample'||typeof data.ref!=='string'||rows.size>=20)return;
+   const {ref,units}=data;
+   const match=/^TEST-([DW])-([BN])-[A-F0-9]{8}$/.exec(ref);
+   if(!match||rows.has(ref)||!Number.isInteger(units)||units<100||units>25000)return;
+   const article=document.createElement('article');
+   const info=document.createElement('div'),code=document.createElement('code');
+   const kind=match[1]==='D'?'Deposit':'Withdraw';
+   const service=match[2]==='B'?'bKash':'Nagad';
+   info.textContent=kind+' · '+service+' · ৳'+bn(units)+' · নমুনা';
+   code.textContent=ref;
+   info.append(code);
+   const controls=document.createElement('div');
+   controls.className='line';
+   for(const [choice,caption,color] of [['no','Reject','danger'],['yes','Approve','good']]){
+     const button=document.createElement('button');
+     button.type='button';button.textContent=caption;button.className=color;
+     button.onclick=()=>{
+       if(rows.get(ref)!==article)return;
+       bus.postMessage({task:'review',ref,units,choice});
+       remove(ref);
+       toast(choice==='yes'?'নমুনা অনুমোদিত। কোনো টাকা লেনদেন হয়নি।':'নমুনা বাতিল হয়েছে।');
+     };
+     controls.append(button);
+   }
+   article.append(info,controls);
+   rows.set(ref,article);list.append(article);hint.hidden=true;
+ };
+ bus.postMessage({task:'ready'});
+ window.addEventListener('pagehide',()=>{bus.close();list.replaceChildren();rows.clear()});
+})();

@@ -1,3 +1,4 @@
+import rules from '../src/rules.json' with {type:'json'};
 import {dashboard,ownerHelp,playerActions} from './dashboard.ts';
 import {overview,playerWindow,setWindow} from './admin.ts';
 import {arcade,readPlays} from './arcade.ts';
@@ -98,13 +99,13 @@ export async function serve(req:Request,env:Cloudflare.Env,user:Identity,now=Dat
  if(playerActions.includes(action)||['ping','logout','rotate','game','spin','plays'].includes(action)){
    if(!digestPattern.test(ticket))return fail('expired',401);
    const row=await q(`SELECT p.* FROM nr_profiles p JOIN nr_presence a ON a.profile=p.id
-     WHERE a.marker=? AND p.member=? AND p.blocked=0`,marker,member).first<Row>();
+     WHERE a.marker=? AND p.member=? AND p.blocked=0`,marker,member).first<Row & {opening_credit:number}>();
    if(!row)return fail('expired',401);
    if(playerActions.includes(action)){
      if(['redeemInvite','askHelp','saveCard'].includes(action)&&!(await allowed()))return fail('slow',429);
-     return dashboard(db,row.id,marker,body,now)
+     return dashboard(db,row.id,marker,body,now,row.opening_credit)
    }
-   if(['game','spin','plays'].includes(action))return arcade(db,row.id,marker,body,now);
+   if(['game','spin','plays'].includes(action))return arcade(db,row.id,marker,body,now,row.opening_credit);
    if(action==='ping'){
      const status=await q('UPDATE nr_presence SET seen=MAX(seen,?) WHERE marker=?',now,marker).run();
      if(!status.meta.changes)return fail('expired',401);
@@ -144,8 +145,8 @@ export async function serve(req:Request,env:Cloudflare.Env,user:Identity,now=Dat
    for(let retry=0;retry<4;retry++){
      const chosen=String(randomInt(1000000,10000000));
      try{
-       await db.batch([q(`INSERT INTO nr_profiles(id,member,alias,verifier,recovery,created,last_login)
-           VALUES(?,?,?,?,?,?,?)`,chosen,member,lookup,verifier,backup,now,now),active(chosen),log(chosen,'register')]);
+       await db.batch([q(`INSERT INTO nr_profiles(id,member,alias,verifier,recovery,created,last_login,opening_credit)
+           VALUES(?,?,?,?,?,?,?,?)`,chosen,member,lookup,verifier,backup,now,now,rules.opening),active(chosen),log(chosen,'register')]);
        return response({id:chosen,ticket:newTicket,recovery,space})
      }catch(e){
        if(String(e).includes('nr_profiles.alias'))return fail('duplicate',409);

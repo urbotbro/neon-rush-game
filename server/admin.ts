@@ -1,5 +1,3 @@
-import rules from '../src/rules.json' with {type:'json'};
-
 type Input=Record<string,string>;
 type Promo={starts:number,ends:number,revision:number};
 const noLimit:Promo={starts:0,ends:0,revision:0};
@@ -53,16 +51,17 @@ export async function overview(db:D1Database,body:Input,now:number,windowMs:numb
    // Limit players before joining their spins. A balance always comes from
    // the most recent row, even if it predates the selected report range.
    q(`WITH page AS (
-      SELECT * FROM (SELECT id,created,last_login,blocked,
+      SELECT * FROM (SELECT id,created,last_login,blocked,opening_credit,
         CASE WHEN blocked=0 AND EXISTS(SELECT 1 FROM nr_presence a WHERE a.profile=p.id AND seen>=?) THEN 1 ELSE 0 END AS active
         FROM nr_profiles p WHERE id LIKE ?) WHERE 1=1 ${scope} ORDER BY created DESC,id DESC LIMIT 11 OFFSET ?
      )
-     SELECT p.*,COALESCE((SELECT CASE WHEN l.amount=0 THEN ?+l.score ELSE
+     SELECT p.id,p.created,p.last_login,p.blocked,p.active,
+       COALESCE((SELECT CASE WHEN l.amount=0 THEN p.opening_credit+l.score ELSE
        COALESCE(json_extract(l.exact_totals,'$.score'),l.score) END FROM nr_spins l
-       WHERE l.profile=p.id ORDER BY l.turn DESC LIMIT 1),?) balance,${counts}
+       WHERE l.profile=p.id ORDER BY l.turn DESC LIMIT 1),p.opening_credit) balance,${counts}
      FROM page p LEFT JOIN nr_spins s ON s.profile=p.id AND s.stamp BETWEEN ? AND ?
      GROUP BY p.id ORDER BY p.created DESC,p.id DESC`,
-     now-windowMs,search+'%',...args,offset,rules.opening,rules.opening,from,now),
+     now-windowMs,search+'%',...args,offset,from,now),
    q(`WITH played AS (
         SELECT profile,COALESCE(NULLIF(promo_turn,0),turn) AS turn,change,jackpot,exact_totals,
           COALESCE(json_extract(exact_totals,'$.score'),score) AS total

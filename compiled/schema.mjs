@@ -1,3 +1,4 @@
+export const openingMigration="ALTER TABLE nr_profiles ADD COLUMN opening_credit INTEGER NOT NULL DEFAULT 1000;";
 export default [
  "CREATE TABLE `nr_history` (\n\t`seq` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\n\t`profile` text NOT NULL,\n\t`action` text NOT NULL,\n\t`stamp` integer NOT NULL,\n\tFOREIGN KEY (`profile`) REFERENCES `nr_profiles`(`id`) ON UPDATE no action ON DELETE no action\n);",
  "CREATE INDEX `nr_history_idx` ON `nr_history` (`profile`,`seq`);",
@@ -36,6 +37,7 @@ export default [
  "CREATE INDEX `nr_helpdesk_queue` ON `nr_helpdesk` (`answered`,`seq`);",
  "CREATE TABLE `nr_referrals` (\n\t`invited` text PRIMARY KEY NOT NULL,\n\t`inviter` text NOT NULL,\n\t`points` integer NOT NULL,\n\t`stamp` integer NOT NULL,\n\tFOREIGN KEY (`invited`) REFERENCES `nr_profiles`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`inviter`) REFERENCES `nr_profiles`(`id`) ON UPDATE no action ON DELETE no action\n);",
  "CREATE INDEX `nr_sent_idx` ON `nr_referrals` (`inviter`);",
+ "ALTER TABLE nr_profiles ADD COLUMN opening_credit INTEGER NOT NULL DEFAULT 1000;",
  "CREATE TABLE nr_owner_keys (token TEXT PRIMARY KEY, expires INTEGER NOT NULL)",
  "CREATE TABLE nr_install (version INTEGER PRIMARY KEY)",
  "INSERT INTO nr_install VALUES (17)"

@@ -1,6 +1,6 @@
 import {playerWindow} from './admin.mjs';
 import {randomInt} from 'node:crypto';
-const rules={"opening":1000,"defaultAmount":5,"interval":10,"awards":{"seven":2500,"diamond":1000,"triple":100,"pair":20,"miss":0}};
+const rules={"opening":0,"defaultAmount":5,"interval":10,"awards":{"seven":2500,"diamond":1000,"triple":100,"pair":20,"miss":0}};
 
                                  
 // Small balances retain the existing numeric wire format. Larger totals travel
@@ -35,8 +35,8 @@ const validIndex=(n       )=>/^(0|[1-9]\d{0,9})$/.test(n);
 
 // Old score-only entries remain intact. The latest old score carries into
 // the starting play balance once, on the first spin with a cost.
-function balanceFor(play          ){
- return play?.amount ? play.score : rules.opening+Number(play?.score||0)
+function balanceFor(play          ,opening       ){
+ return play?.amount ? play.score : opening+Number(play?.score||0)
 }
 // A disclosed, shuffled virtual promotion. L = loss, R = the next
 // multiplier return, M = ordinary match, S/G = 777/diamonds, B = balance bonus.
@@ -83,8 +83,8 @@ function facesFor(code       ,held       ,previous            ,factor       ){
  const slot=held===1?randomInt(2)*2:1;
  return faces.slice(0,slot)+(factor===2?'6':'7')+faces.slice(slot+1)
 }
-export function scoreSpin(previous            ,held       ,stamp       ,amount       )       {
- const start=BigInt(balanceFor(previous));
+export function scoreSpin(previous            ,held       ,stamp       ,amount       ,opening=rules.opening)       {
+ const start=BigInt(balanceFor(previous,opening));
  if(!Number.isSafeInteger(amount)||amount<=0||BigInt(amount)>start)throw new RangeError('amount');
  if(held!==-1&&(!canHold(previous)||!Number.isInteger(held)||held<0||held>2||Number(previous .faces[held])>=6))throw new RangeError('held');
  const turn=(previous?.turn||0)+1;
@@ -118,13 +118,13 @@ export async function readPlays(db           ,profile       ,before=''){
     WHERE profile=? AND turn<? ORDER BY turn DESC LIMIT 11`).bind(profile,Number(before||Number.MAX_SAFE_INTEGER)).all      ();
  return ok({rows:page.results.slice(0,10),more:page.results.length>10})
 }
-export async function arcade(db           ,profile       ,marker       ,input      ,now       ){
+export async function arcade(db           ,profile       ,marker       ,input      ,now       ,opening       ){
  const {action,turn='',held='',rid=''}=input;
  if(action==='plays')return readPlays(db,profile,input.before);
  const latest=()=>db.prepare(`SELECT ${publicFields},promo_order FROM nr_spins WHERE profile=? ORDER BY turn DESC LIMIT 1`).bind(profile).first        ();
  if(action==='game'){
    const play=await latest()||null;
-   return ok({play:play?visible(play):null,balance:balanceFor(play),...await playerWindow(db,now)})
+   return ok({play:play?visible(play):null,balance:balanceFor(play,opening),...await playerWindow(db,now)})
  }
  if(action!=='spin'||!validIndex(input.amount)||input.amount==='0'||!validIndex(turn)||!/^(-1|0|1|2)$/.test(held)||!/^([0-9a-f]{32})$/.test(rid)||
    Object.keys(input).some(k=>!['action','turn','held','rid','ticket','amount'].includes(k)))return bad('invalid');
@@ -136,9 +136,9 @@ export async function arcade(db           ,profile       ,marker       ,input   
  };
  if(Number(turn)!==(previous?.turn||0))return replay();
  if(pin>=0&&(!canHold(previous)||Number(previous .faces[pin])>=6))return bad('invalid');
- if(BigInt(amount)>BigInt(balanceFor(previous)))return bad('insufficient');
+ if(BigInt(amount)>BigInt(balanceFor(previous,opening)))return bad('insufficient');
  if(previous&&now-previous.stamp<850)return bad('cooldown',429);
- const item=scoreSpin(previous,pin,now,amount);
+ const item=scoreSpin(previous,pin,now,amount,opening);
  // One insert races safely against concurrent spins, blocks, reset and sign-out.
  const values=[profile,rid,item.promo_order,...storageValues(item)];
  const saved=await db.prepare(`INSERT INTO nr_spins(profile,rid,promo_order,${fields.join(',')},exact_totals)

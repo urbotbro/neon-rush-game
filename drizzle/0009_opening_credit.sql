@@ -1,0 +1,1 @@
+ALTER TABLE nr_profiles ADD COLUMN opening_credit INTEGER NOT NULL DEFAULT 1000;

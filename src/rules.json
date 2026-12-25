@@ -1,5 +1,5 @@
 {
-  "opening": 1000,
+  "opening": 0,
   "defaultAmount": 5,
   "interval": 10,
   "awards": { "seven": 2500, "diamond": 1000, "triple": 100, "pair": 20, "miss": 0 }

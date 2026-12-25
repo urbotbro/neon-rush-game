@@ -1,4 +1,4 @@
-import schema from '../compiled/schema.mjs';
+import schema,{openingMigration} from '../compiled/schema.mjs';
 // Accept only an initialized v17 DB or a new database with no application tables.
 export async function openDatabase(client) {
  const version=async()=>{
@@ -11,6 +11,15 @@ export async function openDatabase(client) {
    try{await client.batch(schema,'write')}
    catch(e){if(await version()!==17)throw e}
  }else if(current!==17)throw Error('Use a separate, empty Turso database');
+ if(current===17){
+   const hasOpening=async()=>(await client.execute('PRAGMA table_info(nr_profiles)')).rows
+     .some(row=>row.name==='opening_credit');
+   if(!await hasOpening()){
+     // A second serverless instance can finish the same upgrade in parallel.
+     try{await client.execute(openingMigration)}
+     catch(e){if(!await hasOpening())throw e}
+   }
+ }
  return adapter(client)
 }
 export function adapter(client){

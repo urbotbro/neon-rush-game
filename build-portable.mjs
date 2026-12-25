@@ -18,7 +18,10 @@ const schema=readdirSync('drizzle').filter(p=>/^\d+.*\.sql$/.test(p)).sort()
 schema.push('CREATE TABLE nr_owner_keys (token TEXT PRIMARY KEY, expires INTEGER NOT NULL)',
  'CREATE TABLE nr_install (version INTEGER PRIMARY KEY)',
  'INSERT INTO nr_install VALUES (17)');
-emit('schema','export default '+JSON.stringify(schema,null,1)+';\n');
+// The full install contains this migration already. Existing v17 installations
+// need only this one additive statement, without rebuilding any player rows.
+const openingMigration=read('drizzle/0009_opening_credit.sql','utf8').trim();
+emit('schema','export const openingMigration='+JSON.stringify(openingMigration)+';\nexport default '+JSON.stringify(schema,null,1)+';\n');
 const views={};
 for(const name of ['home','admin','gate']){
  const html=read(name==='gate'?'platform/gate.html':'server/views/'+name+'.html','utf8').replace(/\r\n?/g,'\n');

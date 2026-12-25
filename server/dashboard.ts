@@ -1,5 +1,4 @@
 import {randomBytes} from 'node:crypto';
-import rules from '../src/rules.json' with {type:'json'};
 
 type Input=Record<string,string>;
 const daily=10,referral=25,dayMs=86400_000;
@@ -48,7 +47,7 @@ export async function ownerHelp(db:D1Database,input:Input,now:number){
    .bind(message,now,Number(input.seq)).run();
  return saved.meta.changes?result({ok:true}):error('alreadyAnswered',409)
 }
-export async function dashboard(db:D1Database,profile:string,marker:string,input:Input,now:number){
+export async function dashboard(db:D1Database,profile:string,marker:string,input:Input,now:number,opening:number){
  const day=Math.floor((now+6*3600_000)/dayMs);
  const q=(sql:string,...args:(number|string)[])=>db.prepare(sql).bind(...args);
  const action=input.action;
@@ -114,12 +113,12 @@ export async function dashboard(db:D1Database,profile:string,marker:string,input
         COUNT(CASE WHEN jackpot>0 OR json_extract(exact_totals,'$.jackpot') IS NOT NULL THEN 1 END) jackpots,
         COUNT(CASE WHEN promo_turn>0 AND promo_turn%10=0 THEN 1 END) rounds FROM nr_spins WHERE profile=?`,profile),
    q(`SELECT CASE WHEN amount=0 THEN ?+score ELSE COALESCE(json_extract(exact_totals,'$.score'),score) END balance
-       FROM nr_spins WHERE profile=? ORDER BY turn DESC LIMIT 1`,rules.opening,profile)
+       FROM nr_spins WHERE profile=? ORDER BY turn DESC LIMIT 1`,opening,profile)
  ]);
  const standings=sets[0].results;
  const me=standings.find(r=>r.self);
  if(!me)return error('expired',401);
  return result({card,me,leaders:standings.filter(r=>Number(r.pos)<=10&&r.place).map(({suffix,self,xp,place})=>({suffix,self,xp,place})),
    day,nextDayMs:(day+1)*dayMs-6*3600_000-now,daily,referral,days:sets[1].results.map(r=>r.day),...sets[2].results[0],...sets[3].results[0],
-   balance:sets[4].results[0]?.balance??rules.opening})
+   balance:sets[4].results[0]?.balance??opening})
 }
